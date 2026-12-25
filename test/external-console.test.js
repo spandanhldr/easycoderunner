@@ -15,9 +15,10 @@ test('external launch requests a visible console with an encoded script', () => 
 test('Unix external launch accepts the generated multiline wrapper', async () => {
   const storage = fs.mkdtempSync(path.join(os.tmpdir(), 'easycoderunner-'));
   const terminal = path.join(storage, 'terminal');
+  const source = path.join(storage, 'shittytest.py');
   fs.writeFileSync(terminal, '#!/bin/sh\nexit 0\n', { mode: 0o700 });
   try {
-    await launchExternalConsole('/home/arbecht/shittytest.py', '#!/bin/sh\nprintf "hello\\n"', {
+    await launchExternalConsole(source, '#!/bin/sh\nprintf "hello\\n"', {
       platform: 'linux', terminal: 'custom', customPath: terminal, customArgs: ['{script}'], pauseAfterRun: false
     }, storage);
   } finally {
