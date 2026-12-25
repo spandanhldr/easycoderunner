@@ -11,6 +11,10 @@ function shellQuote(value) {
   if (/[\r\n\0]/.test(value)) throw new Error('Unsupported characters in path.');
   return "'" + value.replace(/'/g,"'\\''") + "'";
 }
+function shellQuoteText(value) {
+  if (/\0/.test(value)) throw new Error('Unsupported NUL character in shell text.');
+  return "'" + value.replace(/'/g,"'\\''") + "'";
+}
 function buildScript(file, platform = 'win32', options = {}) {
   const plan = buildExecutionPlan(file,platform,options);
   return platform==='win32' ? windowsScript(plan) : unixScript(plan);
@@ -49,4 +53,4 @@ function unixScript(plan) {
   lines.push('exit "$status"');
   return lines.join('\n');
 }
-module.exports={ buildScript, quote, shellQuote };
+module.exports={ buildScript, quote, shellQuote, shellQuoteText };
