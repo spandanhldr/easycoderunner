@@ -2,7 +2,7 @@
 const path = require('node:path');
 const fs = require('node:fs/promises');
 const { execFile, spawn } = require('node:child_process');
-const { quote, shellQuote } = require('./runner');
+const { quote, shellQuote, shellQuoteText } = require('./runner');
 const platformKey = platform => platform === 'win32' ? 'windows' : platform === 'darwin' ? 'macos' : ['freebsd', 'openbsd', 'netbsd', 'dragonfly'].includes(platform) ? 'bsd' : platform === 'linux' ? 'linux' : null;
 const powershellPath = () => path.win32.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
 function windowsArg(value) {
@@ -94,7 +94,7 @@ async function launchExternalConsole(file, script, settings = {}, storageDirecto
       content = script + (settings.pauseAfterRun === false ? '' : "; Write-Host 'Press any key to close...'; $null = $Host.UI.RawUI.ReadKey('NoEcho,IncludeKeyDown')") + '; Remove-Item -LiteralPath ' + quote(scriptFile) + '; Remove-Item -LiteralPath ' + quote(runDirectory);
     } else {
       // Run the inner script as a child so its exit does not skip the pause and cleanup.
-      content = '#!/bin/sh\ntrap ' + shellQuote('rm -f -- ' + shellQuote(scriptFile) + '; rmdir -- ' + shellQuote(runDirectory)) + ' EXIT\n/bin/sh -c ' + shellQuote(script) + '\nstatus=$?\n';
+      content = '#!/bin/sh\ntrap ' + shellQuote('rm -f -- ' + shellQuote(scriptFile) + '; rmdir -- ' + shellQuote(runDirectory)) + ' EXIT\n/bin/sh -c ' + shellQuoteText(script) + '\nstatus=$?\n';
       if (settings.pauseAfterRun !== false) content += "printf '\\nPress Enter to close this window...'; IFS= read -r answer </dev/tty\n";
       content += 'exit "$status"\n';
     }
