@@ -12,7 +12,7 @@ test('external launch requests a visible console with an encoded script', () => 
   assert.match(script, /-WorkingDirectory 'C:\\Sam''s code'/);
   assert.ok(script.includes(Buffer.from(payload, 'utf16le').toString('base64')));
 });
-test('Unix external launch accepts the generated multiline wrapper', async () => {
+test('Unix external launch accepts the generated multiline wrapper', { skip: process.platform === 'win32' }, async () => {
   const storage = fs.mkdtempSync(path.join(os.tmpdir(), 'easycoderunner-'));
   const terminal = path.join(storage, 'terminal');
   const source = path.join(storage, 'shittytest.py');
