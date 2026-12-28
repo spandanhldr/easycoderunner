@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.3
+
+- Fix multiline shell script quoting for Unix external terminal execution, resolving the "Unsupported characters in path" error reported in [#1](https://github.com/spandanhldr/easycoderunner/issues/1).
+- Add regression coverage for Unix external console launches while keeping the test suite compatible with Windows.
+
+Thanks to [@arbe1cht](https://github.com/arbe1cht) for the fix in [#2](https://github.com/spandanhldr/easycoderunner/pull/2).
+
 ## 0.4.2
 
 - Rename the extension to Easy Code Runner — External Terminal.

@@ -2,7 +2,7 @@
 
 ![Easy Code Runner — your code, your terminal, one shortcut](resources/banner.png)
 
-[![Version](https://img.shields.io/badge/version-0.4.2-43d9c5?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.3-43d9c5?style=flat-square)](CHANGELOG.md)
 [![VS Code](https://img.shields.io/badge/VS_Code-1.85%2B-007ACC?style=flat-square)](https://code.visualstudio.com/)
 [![Runners](https://img.shields.io/badge/language_runners-64-9df07c?style=flat-square)](docs/LANGUAGES.md)
 [![Stars](https://img.shields.io/github/stars/spandanhldr/easycoderunner?style=flat-square)](https://github.com/spandanhldr/easycoderunner/stargazers)
@@ -11,7 +11,7 @@
 
 Press **F12**. Easy Code Runner saves your file, selects its runner, and opens a separate console with the output ready to read. Choose your terminal, customize your shortcut, and edit each language's command directly in VS Code Settings.
 
-[**Download the latest VSIX**](https://github.com/spandanhldr/easycoderunner/raw/refs/heads/main/releases/easycoderunner-0.4.2.vsix) · [Configuration](docs/CONFIGURATION.md) · [All languages](docs/LANGUAGES.md) · [Report an issue](https://github.com/spandanhldr/easycoderunner/issues/new/choose)
+[**Download the latest VSIX**](https://github.com/spandanhldr/easycoderunner/releases/latest/download/easycoderunner.vsix) · [Configuration](docs/CONFIGURATION.md) · [All languages](docs/LANGUAGES.md) · [Report an issue](https://github.com/spandanhldr/easycoderunner/issues/new/choose)
 
 ## Made for your workflow
 
@@ -26,7 +26,7 @@ Press **F12**. Easy Code Runner saves your file, selects its runner, and opens a
 
 ## Quick start
 
-1. [Download Easy Code Runner 0.4.2](https://github.com/spandanhldr/easycoderunner/raw/refs/heads/main/releases/easycoderunner-0.4.2.vsix).
+1. [Download the latest Easy Code Runner VSIX](https://github.com/spandanhldr/easycoderunner/releases/latest/download/easycoderunner.vsix).
 2. In VS Code, open **Extensions → … → Install from VSIX…** and select the file.
 3. Run **Developer: Reload Window** if prompted.
 4. Open a saved source file in a trusted workspace and press **F12**.
@@ -75,9 +75,9 @@ The registry covers every language ID and extension in Code Runner's default exe
 
 - Commands run from the source file's directory. Build outputs are written beside the source.
 - Most runners handle individual files. Java expects a matching main class in the default package; project-based runners need a suitable project.
-- Native terminal launch behavior has been checked on Windows. Unix scripts and all launcher mappings have automated coverage; Linux, BSD, and macOS desktop launches still need testing on those systems.
+- Native terminal launch behavior has been checked on Windows, and Python execution through Konsole has been manually verified on Linux. Unix scripts and launcher mappings have automated coverage; further native terminal testing on Linux, BSD, and macOS is welcome.
 
-Windows execution has been verified with Python, JavaScript, C, C++, Java, Rust, Go, PowerShell, and Batch. **22 automated checks** cover mappings, path handling, compiler failures, shortcuts, and per-language configuration persistence.
+Windows execution has been verified with Python, JavaScript, C, C++, Java, Rust, Go, PowerShell, and Batch. **23 automated tests** cover mappings, path handling, compiler failures, shortcuts, per-language configuration persistence, and Unix external console launching (the Unix-specific test is skipped on Windows).
 
 ## Help shape Easy Code Runner
 
